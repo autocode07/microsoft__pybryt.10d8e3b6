@@ -108,7 +108,7 @@ class ReferenceImplementation(Serializable):
 
         Args:
             path_or_nb (``str`` or ``nbformat.NotebookNode``): the file to be executed
-        
+    
         Returns:
             ``ReferenceImplementation`` or ``list[ReferenceImplementation]``: the reference(s) 
             created by executing the file
@@ -134,15 +134,15 @@ class ReferenceImplementation(Serializable):
 
         if not refs:
             if not Annotation.get_tracked_annotations():
-                warnings.warn(f"Could not find any reference implementations in " \
-                    f"{path_or_nb if isinstance(path_or_nb, str) else 'the provided notebook'}")
-            else:
                 if name is None:
                     raise ValueError("No name specified for the reference being compiled")
                 refs = [cls(name, deepcopy(Annotation.get_tracked_annotations()))]
+            else:
+                warnings.warn(f"Could not find any reference implementations in " \
+                    f"{path_or_nb if isinstance(path_or_nb, str) else 'the provided notebook'}")
 
         Annotation.reset_tracked_annotations()
-        
+    
         if len(refs) == 1:
             return refs[0]
         return refs
