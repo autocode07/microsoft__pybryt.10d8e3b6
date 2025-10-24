@@ -210,11 +210,9 @@ class ReferenceResult(Serializable):
         messages = []
         message_names = {}
         for r in self.results:
-            m = r.messages
             for msg in m:
                 if msg[1] in message_names and not msg[2]:
                     idx = message_names[msg[1]]
-                    messages[idx] = msg[0]
                 elif msg[1] not in message_names:
                     message_names[msg[1]] = len(messages)
                     messages.append(msg[0])
